@@ -1,8 +1,32 @@
 @import "tailwindcss";
 
+/* Medical-style color palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f9fa;
+  --foreground: #1f2937;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --border: #e5e7eb;
+
+  /* Better contrast ratios for WCAG AA compliance */
+  --color-text-primary: rgb(24, 24, 27);
+  /* zinc-900 */
+  --color-text-secondary: rgb(63, 63, 70);
+  /* zinc-700 */
+  --color-text-tertiary: rgb(113, 113, 122);
+  /* zinc-500 */
+
+  --color-success: rgb(22, 163, 74);
+  /* green-600 */
+  --color-warning: rgb(202, 138, 4);
+  /* yellow-600 */
+  --color-error: rgb(220, 38, 38);
+  /* red-600 */
+  --color-info: rgb(37, 99, 235);
+  /* blue-600 */
 }
 
 @theme inline {
@@ -14,13 +38,101 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --border: #1e293b;
+
+    --color-text-primary: rgb(250, 250, 250);
+    /* zinc-50 */
+    --color-text-secondary: rgb(228, 228, 231);
+    /* zinc-200 */
+    --color-text-tertiary: rgb(161, 161, 170);
+    /* zinc-400 */
+
+    --color-success: rgb(34, 197, 94);
+    /* green-500 */
+    --color-warning: rgb(234, 179, 8);
+    /* yellow-500 */
+    --color-error: rgb(239, 68, 68);
+    /* red-500 */
+    --color-info: rgb(59, 130, 246);
+    /* blue-500 */
   }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: #475569;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+/* Compact Table Styles */
+@layer components {
+  .table-compact {
+    @apply text-sm;
+  }
+
+  .table-compact thead th {
+    @apply pb-2 pt-0 font-semibold text-xs uppercase tracking-wide;
+  }
+
+  .table-compact tbody td {
+    @apply py-2;
+  }
+
+  .table-compact tbody tr {
+    @apply border-b border-zinc-100 dark:border-zinc-800/50;
+  }
+
+  .table-compact tbody tr:last-child {
+    @apply border-0;
+  }
+
+  /* Sticky Filter Bar */
+  .filter-bar-sticky {
+    @apply sticky top-16 z-40 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 px-4 sm:px-6 lg:px-8 py-4;
+  }
 }
