@@ -136,9 +136,9 @@ export default function AlertsPage() {
                                             <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
                                                 {alert.pathogen} - {alert.region}
                                             </h3>
-                                            <span className={`inline-flex px-2 py-1 rounded text-xs font-medium ${alert.severity === 'critical' ? 'bg-red-200 text-red-900 dark:bg-red-900/30 dark:text-red-200' :
-                                                alert.severity === 'warning' ? 'bg-yellow-200 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200' :
-                                                    'bg-blue-200 text-blue-900 dark:bg-blue-900/30 dark:text-blue-200'
+                                            <span className={`inline-flex px-2 py-1 rounded text-xs font-medium ${(alert.severity as 'critical' | 'warning' | 'info') === 'critical' ? 'bg-red-200 text-red-900 dark:bg-red-900/30 dark:text-red-200' :
+                                                    alert.severity === 'warning' ? 'bg-yellow-200 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200' :
+                                                        'bg-blue-200 text-blue-900 dark:bg-blue-900/30 dark:text-blue-200'
                                                 }`}>
                                                 {alert.severity.toUpperCase()}
                                             </span>
